@@ -1,0 +1,17 @@
+{
+  "name": "techbuddy",
+  "version": "1.0.0",
+  "description": "Your Tech Support Buddy - Professional IT support service",
+  "main": "index.js",
+  "scripts": {
+    "dev": "http-server -p 3000",
+    "build": "echo 'No build step needed for static site'"
+  },
+  "keywords": [
+    "tech-support",
+    "IT-help",
+    "troubleshooting"
+  ],
+  "author": "Gavin",
+  "license": "MIT"
+}

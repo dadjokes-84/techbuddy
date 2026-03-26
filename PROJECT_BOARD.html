@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBuddy Project Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+
+        .status-overview {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .status-overview p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .task-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .task-item {
+            background: #fafafa;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .task-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .task-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .task-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-started {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .status-progress {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .priority-high {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .priority-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .priority-low {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .milestone {
+            background: #e8f4f8;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .milestone strong {
+            color: #17a2b8;
+        }
+
+        .section-note {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #555;
+            border-left: 4px solid #667eea;
+        }
+
+        .budget-total {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .print-note {
+            background: #e2e3e5;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .print-note {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="print-note">
+            💡 Tip: Use Ctrl+P (or Cmd+P) to print to PDF or save for offline viewing
+        </div>
+
+        <h1>📋 TechBuddy Project Board</h1>
+
+        <div class="status-overview">
+            <p><strong>Project:</strong> TechBuddy (Friendly IT Support Service)</p>
+            <p><strong>Target:</strong> $300/month revenue</p>
+            <p><strong>Timeline:</strong> Flexible</p>
+            <p><strong>Owner:</strong> Gavin</p>
+        </div>
+
+        <!-- Phase 1 -->
+        <h2>Phase 1: Foundation (Current)</h2>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Domain Registration</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Register techbuddy.io (or .tech/.app alternative)</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-pending">PENDING</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-high" style="background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span></div>
+                    <div class="meta-item">Est. Cost: $15-20/year</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Business Setup</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Sole proprietor registration (Illinois)</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-medium" style="background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px; font-size: 12px;">MEDIUM</span></div>
+                    <div class="meta-item">Can do later when generating revenue</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Business Bank Account</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Separate from personal account</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-medium" style="background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px; font-size: 12px;">MEDIUM</span></div>
+                    <div class="meta-item">Helps with tax tracking</div>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Phase 2 -->
+        <h2>Phase 2: Website & Presence</h2>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Website Hosting</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Set up Vercel (free, auto-deploys from GitHub)</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-pending">PENDING</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-high" style="background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span></div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Website Content</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Finalize copy and design</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-progress">IN PROGRESS</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-high" style="background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span></div>
+                    <div class="meta-item">Mockup updated to TechBuddy branding</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">GitHub Repository</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Set up code repo with website</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-pending">PENDING</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-high" style="background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span></div>
+                    <div class="meta-item">Connected to Vercel for auto-deploy</div>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Phase 3 -->
+        <h2>Phase 3: Payment & Operations</h2>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Payment Processing</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Set up Stripe</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-high" style="background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span></div>
+                    <div class="meta-item">Generate payment links for booking</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Ticketing System</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Create support request system</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-high" style="background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span></div>
+                    <div class="meta-item">Options: Formspree (simple), custom app</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Response Templates</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Draft standard replies</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-medium" style="background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px; font-size: 12px;">MEDIUM</span></div>
+                    <div class="meta-item">Speeds up support responses</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Pricing Finalization</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Lock in rates</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-progress">IN PROGRESS</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-medium" style="background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px; font-size: 12px;">MEDIUM</span></div>
+                    <div class="meta-item">Current: $25/15min, $45/30min, $75/hour</div>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Phase 4 -->
+        <h2>Phase 4: Launch & Marketing</h2>
+        <ul class="task-list">
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Soft Launch</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Go live with basic site + support</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-high" style="background: #f8d7da; color: #721c24; padding: 4px 8px; border-radius: 4px; font-size: 12px;">HIGH</span></div>
+                    <div class="meta-item">Start with friends/network</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Social Media</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Set up basic presence</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-low" style="background: #d1ecf1; color: #0c5460; padding: 4px 8px; border-radius: 4px; font-size: 12px;">LOW</span></div>
+                    <div class="meta-item">Twitter, LinkedIn (optional)</div>
+                </div>
+            </li>
+
+            <li class="task-item">
+                <input type="checkbox">
+                <span class="task-title">Documentation</span>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;">Service FAQs and guides</p>
+                <div class="task-meta">
+                    <div class="meta-item"><span class="status-badge status-started">NOT STARTED</span></div>
+                    <div class="meta-item"><span class="priority-badge priority-medium" style="background: #fff3cd; color: #856404; padding: 4px 8px; border-radius: 4px; font-size: 12px;">MEDIUM</span></div>
+                    <div class="meta-item">Reduces repetitive support questions</div>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Budget -->
+        <h2>💰 Budget (Estimated First Year)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Domain (.io)</td>
+                    <td>$15-20</td>
+                    <td><span class="status-badge status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Hosting (Vercel)</td>
+                    <td>$0 (free tier)</td>
+                    <td><span class="status-badge status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Stripe/Payment fees</td>
+                    <td>~2.9% + $0.30/transaction</td>
+                    <td><span class="status-badge status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td><strong>TOTAL</strong></td>
+                    <td class="budget-total">~$15-20 + fees</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-note">
+            <strong>Note:</strong> Super lean approach. Vercel is free, domain is ~$1.25/month, Stripe only charges when you make sales.
+        </div>
+
+        <!-- Next Steps -->
+        <h2>🎯 Next Steps (Priority Order)</h2>
+        <ol style="padding-left: 20px; margin-bottom: 20px;">
+            <li>Register domain → techbuddy.io (or .tech/.app backup)</li>
+            <li>Create GitHub account → If you don't have one</li>
+            <li>Set up Vercel account → Link to GitHub</li>
+            <li>Push website code to GitHub → I'll help set this up</li>
+            <li>Connect domain to Vercel → Update nameservers</li>
+            <li>Set up Stripe account → For payment links</li>
+            <li>Create contact/ticketing form → Formspree or custom</li>
+            <li>Soft launch → Tell a few friends, start getting clients</li>
+        </ol>
+
+        <!-- Timeline -->
+        <h2>📅 Milestones</h2>
+        <div class="milestone">
+            <strong>This week:</strong> Register domain
+        </div>
+        <div class="milestone">
+            <strong>Week 2:</strong> GitHub repo set up, Vercel connected, domain pointing to site
+        </div>
+        <div class="milestone">
+            <strong>Week 3:</strong> Stripe integrated, contact form working
+        </div>
+        <div class="milestone">
+            <strong>Week 4:</strong> Soft launch to friends/network
+        </div>
+        <div class="milestone">
+            <strong>Month 2:</strong> First few paid clients
+        </div>
+        <div class="milestone">
+            <strong>Month 3:</strong> Hitting $300/month target (rough estimate)
+        </div>
+
+        <!-- Notes -->
+        <h2>📝 Notes & Ideas</h2>
+        <div class="section-note">
+            <strong>Branding:</strong> "Your Tech Buddy" — friendly, approachable, reliable
+        </div>
+        <div class="section-note">
+            <strong>Mascot:</strong> Could use buddy/friend character (optional, not essential for MVP)
+        </div>
+        <div class="section-note">
+            <strong>Growth considerations:</strong> Start on Fiverr/Upwork while building own site for easy early clients. Can use Discord for support initially if volume is low. Build knowledge base as you solve problems to save time long-term. Consider sub-agent help once you get 5+ tickets/week.
+        </div>
+    </div>
+</body>
+</html>
