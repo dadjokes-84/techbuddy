@@ -414,5 +414,23 @@
             <p>&copy; 2026 TechBuddy. All rights reserved. • Made with 👨‍💻 and 💻</p>
         </div>
     </footer>
+
+    <!-- Crisp Live Chat -->
+    <script type="text/javascript">
+        window.$crisp = [];
+        window.CRISP_WEBSITE_ID = "685be976-c538-4cdb-8b80-c83f78bdf07f";
+        
+        (function() {
+            d = document;
+            s = d.createElement("script");
+            s.src = "https://client.crisp.chat/l.js";
+            s.async = 1;
+            d.getElementsByTagName("head")[0].appendChild(s);
+            
+            // Configure pre-chat form
+            window.$crisp.push(["set", "user:email", ["user@example.com"]]);
+            window.$crisp.push(["set", "session:segments", ["website"]]);
+        })();
+    </script>
 </body>
 </html>
