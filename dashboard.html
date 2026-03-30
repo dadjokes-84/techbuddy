@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gavin's Project Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f0f14;
+      color: #e0e0e8;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: white;
+    }
+
+    header span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: #1a1a24;
+      border: 1px solid #2a2a38;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 32px;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    .stat-card .label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #555;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1a1a24;
+      border: 1px solid #2a2a38;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: #667eea44;
+      box-shadow: 0 4px 24px rgba(102,126,234,0.1);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-emoji { font-size: 22px; }
+
+    .card-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f0f0f8;
+    }
+
+    .card-tagline {
+      font-size: 12px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-live       { background: #0d3320; color: #3ecf8e; border: 1px solid #1e5c3a; }
+    .badge-building   { background: #1a2a4a; color: #60a5fa; border: 1px solid #2a4a7a; }
+    .badge-built      { background: #2a1a4a; color: #a78bfa; border: 1px solid #4a2a7a; }
+    .badge-scaffolded { background: #2a2a1a; color: #fbbf24; border: 1px solid #5a4a1a; }
+    .badge-idea       { background: #2a1a1a; color: #f87171; border: 1px solid #5a2a2a; }
+
+    .card-desc {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .meta-chip {
+      font-size: 11px;
+      background: #12121a;
+      border: 1px solid #2a2a38;
+      color: #888;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .next-steps {
+      border-top: 1px solid #2a2a38;
+      padding-top: 12px;
+    }
+
+    .next-steps-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .next-steps ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .next-steps li {
+      font-size: 12px;
+      color: #999;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .next-steps li::before {
+      content: "→";
+      color: #667eea;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      font-size: 12px;
+      color: #667eea;
+      text-decoration: none;
+      padding: 5px 12px;
+      border: 1px solid #667eea44;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .link-btn:hover {
+      background: #667eea22;
+      color: #a0b4ff;
+    }
+
+    .goal-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .goal-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: #2a2a38;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+
+    .goal-label {
+      font-size: 11px;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🚀 Project Dashboard</h1>
+  <span id="date-time"></span>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="num">7</div>
+      <div class="label">Total Projects</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:#3ecf8e">2</div>
+      <div class="label">Live</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:#60a5fa">2</div>
+      <div class="label">In Development</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:#a78bfa">2</div>
+      <div class="label">Built / Ready</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" style="color:#fbbf24">1</div>
+      <div class="label">Scaffolded</div>
+    </div>
+  </div>
+
+  <div class="section-label">All Projects</div>
+
+  <div class="projects-grid">
+
+    <!-- TechBuddy -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">
+          <span class="card-emoji">👨‍💻</span>
+          <div>
+            <div class="card-name">TechBuddy</div>
+            <div class="card-tagline">Remote tech support service</div>
+          </div>
+        </div>
+        <span class="badge badge-live">Live</span>
+      </div>
+      <p class="card-desc">Paid tech support sessions. $25/30min standard, $75/hr deep dive. Crisp for live chat, Stripe for payments.</p>
+      <div class="goal-bar-wrap">
+        <div class="goal-bar-bg"><div class="goal-bar-fill" style="width: 0%"></div></div>
+        <span class="goal-label">$0 / $300 goal</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-chip">Vercel</span>
+        <span class="meta-chip">Crisp</span>
+        <span class="meta-chip">Stripe</span>
+        <span class="meta-chip">techbuddy.tech</span>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-label">Next Steps</div>
+        <ul>
+          <li>Hook up Crisp live chat widget</li>
+          <li>Connect Stripe payment links</li>
+          <li>Get first paying customer</li>
+        </ul>
+      </div>
+      <div class="card-links">
+        <a href="https://techbuddy.tech" target="_blank" class="link-btn">🌐 Live Site</a>
+        <a href="https://github.com/dadjokes-84/techbuddy" target="_blank" class="link-btn">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Productivity Templates -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">
+          <span class="card-emoji">📋</span>
+          <div>
+            <div class="card-name">Productivity Templates</div>
+            <div class="card-tagline">Notion + Obsidian bundle on Gumroad</div>
+          </div>
+        </div>
+        <span class="badge badge-live">Live</span>
+      </div>
+      <p class="card-desc">15 templates (9 Notion, 6 Obsidian) — finance tracker, weekly planner, freelancer CRM, startup dashboard, and more. Ready to sell at $22.</p>
+      <div class="card-meta">
+        <span class="meta-chip">Gumroad</span>
+        <span class="meta-chip">15 templates</span>
+        <span class="meta-chip">$22 bundle</span>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-label">Next Steps</div>
+        <ul>
+          <li>List on Gumroad</li>
+          <li>Write product description</li>
+          <li>Set pricing and publish</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Next-Chapter -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">
+          <span class="card-emoji">💑</span>
+          <div>
+            <div class="card-name">Next-Chapter</div>
+            <div class="card-tagline">Dating app for single parents</div>
+          </div>
+        </div>
+        <span class="badge badge-building">Building</span>
+      </div>
+      <p class="card-desc">Ad-free dating app at $5.99/month. Illinois test market. Free tier = 10 msgs/day. Selfie verification required. 8-week MVP target.</p>
+      <div class="card-meta">
+        <span class="meta-chip">React + Vite</span>
+        <span class="meta-chip">Supabase</span>
+        <span class="meta-chip">Stripe</span>
+        <span class="meta-chip">Vercel</span>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-label">Next Steps</div>
+        <ul>
+          <li>Set up Supabase project + run migrations</li>
+          <li>Build swipe/matching UI</li>
+          <li>Implement Stripe subscription flow</li>
+        </ul>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/dadjokes-84/next-chapter" target="_blank" class="link-btn">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Grove -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">
+          <span class="card-emoji">🌳</span>
+          <div>
+            <div class="card-name">Grove</div>
+            <div class="card-tagline">Park district companion app</div>
+          </div>
+        </div>
+        <span class="badge badge-built">Prototype</span>
+      </div>
+      <p class="card-desc">"Find your grove." Events, programs, and facilities for park district families. Built for Champaign Park District. Multi-district licensing model.</p>
+      <div class="card-meta">
+        <span class="meta-chip">React + Vite</span>
+        <span class="meta-chip">TailwindCSS</span>
+        <span class="meta-chip">Amilia API</span>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-label">Next Steps</div>
+        <ul>
+          <li>Deploy to Vercel (when ready)</li>
+          <li>Pitch to Champaign Park District</li>
+          <li>Explore Amilia partner program</li>
+        </ul>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/dadjokes-84/grove" target="_blank" class="link-btn">GitHub</a>
+      </div>
+    </div>
+
+    <!-- JobClaw -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">
+          <span class="card-emoji">💼</span>
+          <div>
+            <div class="card-name">JobClaw</div>
+            <div class="card-tagline">Chrome extension for job seekers</div>
+          </div>
+        </div>
+        <span class="badge badge-built">Built · v1.1.0</span>
+      </div>
+      <p class="card-desc">Autofill job applications, track apps, store cover letter snippets, manage profile. Resume upload auto-populates profile (PDF/DOCX/TXT, 100% local).</p>
+      <div class="card-meta">
+        <span class="meta-chip">Chrome MV3</span>
+        <span class="meta-chip">pdf.js</span>
+        <span class="meta-chip">Vanilla JS</span>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-label">Next Steps</div>
+        <ul>
+          <li>Submit to Chrome Web Store</li>
+          <li>Set up freemium + $4.99/mo pricing</li>
+          <li>AI cover letter generation (v1.2)</li>
+        </ul>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/dadjokes-84/jobclaw" target="_blank" class="link-btn">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Morsel -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">
+          <span class="card-emoji">🥗</span>
+          <div>
+            <div class="card-name">Morsel</div>
+            <div class="card-tagline">Focused calorie & food tracker</div>
+          </div>
+        </div>
+        <span class="badge badge-scaffolded">Scaffolded</span>
+      </div>
+      <p class="card-desc">No-bloat PWA food diary. Prominent calories-remaining counter, weight tracking, barcode scanning (ZXing + Open Food Facts), USDA food search.</p>
+      <div class="card-meta">
+        <span class="meta-chip">React + Vite</span>
+        <span class="meta-chip">Supabase</span>
+        <span class="meta-chip">PWA</span>
+        <span class="meta-chip">Vercel</span>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-label">Next Steps</div>
+        <ul>
+          <li>Create Supabase project + run migration</li>
+          <li>Fill in env vars</li>
+          <li>Deploy to Vercel</li>
+        </ul>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/dadjokes-84/morsel" target="_blank" class="link-btn">GitHub</a>
+      </div>
+    </div>
+
+    <!-- 4-H Companion -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">
+          <span class="card-emoji">🌻</span>
+          <div>
+            <div class="card-name">4-H Companion</div>
+            <div class="card-tagline">Communication app for 4-H families</div>
+          </div>
+        </div>
+        <span class="badge badge-idea">Idea Stage</span>
+      </div>
+      <p class="card-desc">Solves 4-H communication chaos. Leaders post announcements/events; families get one inbox. Gavin has domain expertise from managing ZSuite at IL state 4-H office.</p>
+      <div class="card-meta">
+        <span class="meta-chip">Illinois beachhead</span>
+        <span class="meta-chip">$5–10/mo per club</span>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-label">Next Steps</div>
+        <ul>
+          <li>Validate with current leaders / county offices</li>
+          <li>Scope MVP and tech stack</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function tick() {
+    const el = document.getElementById('date-time');
+    const now = new Date();
+    el.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) +
+      ' · ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  tick();
+  setInterval(tick, 60000);
+</script>
+
+</body>
+</html>
